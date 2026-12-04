@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#153d32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TPER AVM">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>TPER AVM 2.0</title>
+<style>
+:root{--green:#155342;--green2:#20745b;--lime:#c8df43;--ink:#17231f;--muted:#6b7973;--paper:#f1f5f2;--white:#fff;--red:#c84242;--amber:#bd7a13;--blue:#2875a8;--line:#dce5df}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(120deg,#103c30,#1b6951);color:white;padding:calc(16px + env(safe-area-inset-top)) 18px 18px;position:sticky;top:0;z-index:5;box-shadow:0 3px 14px #102e2533}
+.topline{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;letter-spacing:1.5px;font-size:20px}.brand span{color:var(--lime)}.version{font-size:11px;opacity:.8;border:1px solid #ffffff55;padding:5px 8px;border-radius:20px}
+.header-sub{font-size:12px;opacity:.8;margin-top:5px;letter-spacing:.7px}
+main{max-width:900px;margin:auto;padding:16px}.page{display:none}.page.active{display:block}
+h1{font-size:23px;margin:6px 0 15px}h2{font-size:16px;margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}
+.card{background:white;border-radius:18px;padding:17px;margin:0 0 14px;box-shadow:0 3px 14px #1a3b2b0d;border:1px solid #e8eee9}
+.clock-card{background:linear-gradient(135deg,#102f27,#1b5744);color:white;border:0;padding:20px}
+.clock-label{font-size:11px;letter-spacing:1.7px;opacity:.75;font-weight:700}.clock{font-size:clamp(42px,10vw,66px);font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums;margin:4px 0 12px}
+.controls{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:800;font-size:13px;background:var(--green);color:white;min-height:44px;cursor:pointer}.btn:active{transform:scale(.98)}.btn.light{background:#e8f0eb;color:var(--green)}.btn.lime{background:var(--lime);color:#18362c}.btn.red{background:#f9e9e9;color:#a52f2f}.btn.blue{background:#e5f1f8;color:#1c6594}.btn.block{width:100%;font-size:15px;min-height:54px}
+input,select{width:100%;border:1px solid #d5e0d9;background:#fbfdfb;border-radius:11px;padding:12px;font:inherit;color:var(--ink);min-height:44px}
+label{display:block;font-size:12px;font-weight:750;color:#52635a;margin:0 0 6px}.field{margin-bottom:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.status{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border-radius:30px;font-weight:800;font-size:12px;background:#e8f2eb;color:#236043}.dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.status.late{background:#fbe9e8;color:#b43b35}.status.early{background:#fff3dc;color:#9b650d}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.info{background:#f4f8f5;padding:12px;border-radius:12px}.info b{display:block;font-size:18px;margin-top:4px}
+.stop{display:flex;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.stop:last-child{border:0}.stopnum{width:32px;height:32px;border-radius:10px;background:#e4efe8;color:var(--green);display:grid;place-items:center;font-weight:900;flex:none}.stopmain{flex:1;min-width:0}.stopmain b{display:block;overflow-wrap:anywhere}.stopmain small{color:var(--muted)}.done .stopmain b{text-decoration:line-through;color:#8a9890}.stop-actions{display:flex;gap:5px;align-items:center}.iconbtn{border:0;border-radius:9px;padding:8px;background:#eef3ef;color:var(--green);font-weight:800}
+.empty{padding:24px;text-align:center;color:#738078;background:#f6f9f7;border-radius:12px}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 5px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #183a2810}
+.nav button{border:0;background:transparent;color:#738078;font-size:10px;font-weight:800;padding:7px 2px;border-radius:10px}.nav button .ico{display:block;font-size:20px;margin-bottom:3px}.nav button.active{color:var(--green);background:#edf5ef}
+.nextbox{background:#eaf3ed;border:1px solid #d7e8dc;padding:15px;border-radius:14px;margin-bottom:12px}.nextbox .nextname{font-size:22px;font-weight:850;margin-top:5px}
+.notice{font-size:12px;color:#66756c;line-height:1.5}.tag{font-size:10px;font-weight:800;letter-spacing:.8px;color:var(--green2)}
+@media(min-width:700px){main{padding:22px}.info-grid{grid-template-columns:repeat(4,1fr)}.clock-card{padding:24px}}
+</style>
+</head>
+<body>
+<header><div class="topline"><div class="brand">TPER <span>AVM</span></div><div class="version">SIMULATORE · 2.0</div></div><div class="header-sub">SISTEMA DI BORDO · BOLOGNA</div></header>
+<main>
+<section id="home" class="page active">
+<h1>Quadro di servizio</h1>
+<div class="card clock-card">
+ <div class="clock-label">ORA DI SERVIZIO</div><div id="clock" class="clock">08:00:00</div>
+ <div class="controls"><button class="btn lime" id="startBtn">▶ AVVIA</button><button class="btn" id="pauseBtn">Ⅱ PAUSA</button><button class="btn" id="resetBtn">↺ RESET</button></div>
+</div>
+<div class="card">
+ <div class="grid2">
+  <div class="field"><label for="initialTime">IMPOSTA ORA INIZIALE</label><input id="initialTime" type="time" step="1" value="08:00:00"></div>
+  <div class="field"><label for="line">LINEA</label><input id="line" placeholder="Es. 16" value="16"></div>
+ </div>
+ <div class="field"><label for="direction">DIREZIONE / CAPOLINEA</label><input id="direction" placeholder="Es. Piazza Atleti Azzurri"></div>
+ <div class="controls"><button class="btn light" id="setTimeBtn">IMPOSTA ORA</button><span id="runState" class="status"><i class="dot"></i> IN PAUSA</span></div>
+</div>
+<div class="card">
+ <div class="tag">STATO DEL SERVIZIO</div>
+ <div class="info-grid" style="margin-top:12px">
+  <div class="info"><span class="small muted">Linea</span><b id="homeLine">16</b></div>
+  <div class="info"><span class="small muted">Direzione</span><b id="homeDirection">—</b></div>
+  <div class="info"><span class="small muted">Prossima fermata</span><b id="homeNext">—</b></div>
+  <div class="info"><span class="small muted">Puntualità</span><b id="homeStatus">—</b></div>
+ </div>
+</div>
+</section>
+<section id="route" class="page">
+<h1>Percorso e fermate</h1>
+<div class="card">
+ <h2>Nuova fermata</h2>
+ <div class="field"><label for="stopName">NOME FERMATA</label><input id="stopName" placeholder="Es. Parisio"></div>
+ <div class="field"><label for="stopTime">ORARIO PROGRAMMATO</label><input id="stopTime" type="time" step="1"></div>
+ <button class="btn block" id="addStop">＋ AGGIUNGI FERMATA</button>
+ <p class="notice" style="margin-bottom:0">Inserisci le fermate nell'ordine del percorso. Puoi aggiungerle, eliminarle o segnare quelle effettuate.</p>
+</div>
+<div class="card">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0">Elenco fermate</h2><button class="btn light" id="clearStops">SVUOTA</button></div>
+ <div id="stopsList"><div class="empty">Nessuna fermata inserita.</div></div>
+</div>
+</section>
+<section id="announcements" class="page">
+<h1>Annunci vocali</h1>
+<div class="card">
+ <div class="tag">ANNUNCIO MANUALE</div><h2 style="margin-top:8px">Prossima fermata</h2>
+ <div class="nextbox"><div class="small muted">FERMATA SELEZIONATA</div><div class="nextname" id="announceNext">Nessuna fermata</div><div class="small muted" id="announceMeta">Aggiungi le fermate nella sezione Percorso</div></div>
+ <button class="btn lime block" id="announceBtn">🔊 PROSSIMA FERMATA</button>
+ <button class="btn light block" id="repeatBtn" style="margin-top:9px">↻ RIPETI ANNUNCIO</button>
+ <p class="notice">L'annuncio usa la sintesi vocale integrata nel dispositivo. La voce e la disponibilità dipendono da iPadOS e dal browser. Tocca il pulsante per avviare manualmente la pronuncia.</p>
+</div>
+<div class="card">
+ <h2>Seleziona fermata da annunciare</h2>
+ <div class="field"><label for="announceSelect">FERMATA</label><select id="announceSelect"><option value="">Nessuna fermata</option></select></div>
+</div>
+</section>
+<section id="vehicle" class="page">
+<h1>Dati vettura</h1>
+<div class="card">
+ <h2>Identificazione autobus</h2>
+ <div class="grid2">
+  <div class="field"><label for="fleet">MATRICOLA</label><input id="fleet" placeholder="Es. 1700"></div>
+  <div class="field"><label for="model">MODELLO</label><input id="model" placeholder="Es. Mercedes Citaro K"></div>
+ </div>
+ <div class="field"><label for="depot">DEPOSITO</label><input id="depot" placeholder="Es. Due Madonne"></div>
+ <div class="field"><label for="service">NOTE SERVIZIO</label><input id="service" placeholder="Es. Turno / corsa / note"></div>
+ </div>
+ <div class="card"><h2>Riepilogo servizio</h2><div class="info-grid">
+  <div class="info"><span class="small muted">Linea</span><b id="vehicleLine">16</b></div>
+  <div class="info"><span class="small muted">Vettura</span><b id="vehicleFleet">—</b></div>
+  <div class="info"><span class="small muted">Modello</span><b id="vehicleModel">—</b></div>
+  <div class="info"><span class="small muted">Fermate</span><b id="vehicleStops">0</b></div>
+ </div></div>
+ <div class="card"><p class="notice">TPER AVM 2.0 è un simulatore indipendente per uso ricreativo con OMSI 2. Non è un sistema ufficiale TPER e non si collega ai veicoli o ai servizi reali.</p></div>
+</section>
+</main>
+<nav class="nav">
+<button class="active" data-page="home"><span class="ico">▦</span>HOME</button>
+<button data-page="route"><span class="ico">☷</span>PERCORSO</button>
+<button data-page="announcements"><span class="ico">◖))</span>ANNUNCI</button>
+<button data-page="vehicle"><span class="ico">▣</span>VETTURA</button>
+</nav>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let seconds=8*3600, initialSeconds=8*3600, running=false, tickHandle=null, runStartedAt=0, runStartSeconds=0, lastAnnouncement='';
+let stops=[];
+const pad=n=>String(n).padStart(2,'0');
+function timeString(s){s=((s%86400)+86400)%86400;return `${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`}
+function parseTime(v){if(!v)return null;let p=v.split(':').map(Number);return p[0]*3600+p[1]*60+(p[2]||0)}
+function persist(){try{localStorage.setItem('tper-avm-state',JSON.stringify({seconds,initialSeconds,stops,line:$('line').value,direction:$('direction').value,fleet:$('fleet').value,model:$('model').value,depot:$('depot').value,service:$('service').value}))}catch(e){}}
+function load(){try{let d=JSON.parse(localStorage.getItem('tper-avm-state')||'{}');if(Number.isFinite(d.seconds))seconds=d.seconds;if(Number.isFinite(d.initialSeconds))initialSeconds=d.initialSeconds;if(Array.isArray(d.stops))stops=d.stops;$('initialTime').value=timeString(initialSeconds).slice(0,8);['line','direction','fleet','model','depot','service'].forEach(k=>{if(d[k]!==undefined)$(k).value=d[k]})}catch(e){}}
+function renderClock(){$('clock').textContent=timeString(seconds);$('runState').innerHTML=`<i class="dot"></i> ${running?'IN MARCIA':'IN PAUSA'}`;$('runState').className='status'}
+function nextIndex(){return stops.findIndex(s=>!s.done)}
+function statusData(){let i=nextIndex();if(i<0||!stops[i].time)return {label:'—',kind:''};let diff=seconds-stops[i].time;if(diff>60)return {label:`+${Math.floor(diff/60)} min`,kind:'late'};if(diff< -60)return {label:`-${Math.ceil(-diff/60)} min`,kind:'early'};return {label:'In orario',kind:''}}
+function render(){
+ renderClock();let i=nextIndex(), next=i>=0?stops[i].name:'—', st=statusData();
+ $('homeLine').textContent=$('line').value||'—';$('homeDirection').textContent=$('direction').value||'—';$('homeNext').textContent=next;$('homeStatus').textContent=st.label;
+ $('announceNext').textContent=next;$('announceMeta').textContent=i>=0?`Fermata ${i+1} di ${stops.length}`:'Nessuna fermata da annunciare';
+ $('vehicleLine').textContent=$('line').value||'—';$('vehicleFleet').textContent=$('fleet').value||'—';$('vehicleModel').textContent=$('model').value||'—';$('vehicleStops').textContent=stops.length;
+ const list=$('stopsList');list.innerHTML='';
+ if(!stops.length)list.innerHTML='<div class="empty">Nessuna fermata inserita.</div>';
+ stops.forEach((s,n)=>{let row=document.createElement('div');row.className='stop'+(s.done?' done':'');let num=document.createElement('div');num.className='stopnum';num.textContent=n+1;let main=document.createElement('div');main.className='stopmain';let b=document.createElement('b');b.textContent=s.name;let small=document.createElement('small');small.textContent=`Programmato: ${s.time===null?'—':timeString(s.time)}${s.done?' · Effettuata':''}`;main.append(b,small);let actions=document.createElement('div');actions.className='stop-actions';let done=document.createElement('button');done.className='iconbtn';done.textContent=s.done?'↶':'✓';done.title='Segna effettuata / da effettuare';done.onclick=()=>{s.done=!s.done;persist();render()};let del=document.createElement('button');del.className='iconbtn';del.textContent='×';del.title='Elimina fermata';del.onclick=()=>{stops.splice(n,1);persist();render()};actions.append(done,del);row.append(num,main,actions);list.append(row)});
+ let sel=$('announceSelect'),old=sel.value;sel.innerHTML='<option value="">Seleziona una fermata</option>';stops.forEach((s,n)=>{let o=document.createElement('option');o.value=n;o.textContent=`${n+1}. ${s.name}`;sel.append(o)});if(old!==''&&stops[Number(old)])sel.value=old;
+ persist();
+}
+function syncClock(){if(running){seconds=(runStartSeconds+Math.floor((Date.now()-runStartedAt)/1000))%86400;}}
+function start(){if(running)return;running=true;runStartedAt=Date.now();runStartSeconds=seconds;renderClock();tickHandle=setInterval(()=>{syncClock();render()},250)}
+function pause(){syncClock();running=false;if(tickHandle)clearInterval(tickHandle);tickHandle=null;renderClock();persist()}
+function reset(){pause();seconds=initialSeconds;render()}
+$('startBtn').onclick=start;$('pauseBtn').onclick=pause;$('resetBtn').onclick=reset;
+$('setTimeBtn').onclick=()=>{let t=parseTime($('initialTime').value);if(t===null){alert('Inserisci un orario valido.');return}initialSeconds=t;seconds=t;if(running){runStartedAt=Date.now();runStartSeconds=t}render();};
+$('addStop').onclick=()=>{let name=$('stopName').value.trim(),t=parseTime($('stopTime').value);if(!name){alert('Inserisci il nome della fermata.');return}stops.push({name,time:t,done:false});$('stopName').value='';$('stopTime').value='';render()};
+$('clearStops').onclick=()=>{if(confirm('Vuoi eliminare tutte le fermate?')){stops=[];render()}};
+$('announceSelect').onchange=()=>{let n=Number($('announceSelect').value);if($('announceSelect').value!==''&&stops[n])$('announceNext').textContent=stops[n].name};
+function speak(name){if(!name){alert('Seleziona o inserisci una fermata.');return}lastAnnouncement=name;if(!('speechSynthesis'in window)){alert('La sintesi vocale non è disponibile in questo browser.');return}window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance('Prossima fermata: '+name);u.lang='it-IT';u.rate=.92;window.speechSynthesis.speak(u)}
+$('announceBtn').onclick=()=>{let val=$('announceSelect').value;let n=val===''?nextIndex():Number(val);speak(n>=0&&stops[n]?stops[n].name:'')};
+$('repeatBtn').onclick=()=>speak(lastAnnouncement);
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===b.dataset.page));});
+['line','direction','fleet','model','depot','service'].forEach(k=>$(k).addEventListener('input',render));
+load();render();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running){syncClock();render()}});
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('SW non registrato',e)));
+})();
+</script>
+</body></html>

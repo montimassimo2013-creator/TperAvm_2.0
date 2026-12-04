@@ -1,0 +1,23 @@
+{
+  "name": "TPER AVM 2.0",
+  "short_name": "TPER AVM",
+  "description": "Simulatore AVM per OMSI 2",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f1f5f2",
+  "theme_color": "#155342",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
